@@ -90,6 +90,12 @@ function ActivationPanel({ initialView }: { initialView: View }) {
   const [page, setPage] = useState(1); // 1-based
   const [target, setTarget] = useState<TrialActionTarget | null>(null);
   const [identityTarget, setIdentityTarget] = useState<IdentityExtendTarget | null>(null);
+  // Re-render every minute: an identity deadline that passes while the page is open must turn red.
+  const [clock, setClock] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setClock(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
   const [notice, setNotice] = useState<string | null>(null);
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
   // Sellers the server said already have access (the trial lists do not carry that fact).
@@ -263,7 +269,7 @@ function ActivationPanel({ initialView }: { initialView: View }) {
       header: "Inscription",
       // The signup date sits under the state: one column less, so Actions fits at 1280 px.
       cell: (r) => {
-        const identity = identityLine(r);
+        const identity = identityLine(r, clock);
         return (
           <div className="flex flex-col items-start gap-0.5">
             <OnboardingCell row={r} />

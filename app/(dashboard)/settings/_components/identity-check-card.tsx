@@ -80,7 +80,7 @@ export function IdentityCheckCard() {
                 Activée{data.updatedAt ? ` le ${formatDateTimeFr(data.updatedAt)}` : ""}
               </p>
               <p className="text-[13px] text-on-surface-variant">
-                {data.inGrace} cuisinier{data.inGrace > 1 ? "s" : ""} dans le délai de 14 jours ·{" "}
+                {data.inGrace} cuisinier{data.inGrace > 1 ? "s" : ""} dans leur délai ·{" "}
                 <span className={data.overdue > 0 ? "font-medium text-error" : undefined}>
                   {data.overdue} en retard (plats masqués)
                 </span>
