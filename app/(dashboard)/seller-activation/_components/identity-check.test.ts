@@ -5,17 +5,17 @@ import { identityLine, validateExtension } from "./identity-check.ts";
 const now = new Date("2026-12-10T12:00:00.000Z");
 
 test("no line without a deadline", () => {
-  assert.equal(identityLine({ identityCheckDueAt: null, kycState: null }, now), null);
-  assert.equal(identityLine({ kycState: "complete" }, now), null);
+  assert.equal(identityLine({ identityCheckDueAt: null }, now), null);
+  assert.equal(identityLine({ identityDocsPending: true }, now), null);
 });
 
 test("a running deadline is a warning with the Paris date", () => {
-  const line = identityLine({ identityCheckDueAt: "2026-12-14T11:00:00.000Z", kycState: "incomplete" }, now);
+  const line = identityLine({ identityCheckDueAt: "2026-12-14T11:00:00.000Z", identityDocsPending: false }, now);
   assert.deepEqual(line, { tone: "warning", text: "Identité : à vérifier avant le 14/12/2026" });
 });
 
 test("a passed deadline says the dishes are hidden, and documents waiting are flagged", () => {
-  const line = identityLine({ identityCheckDueAt: "2026-12-09T11:00:00.000Z", kycState: "pending_review" }, now);
+  const line = identityLine({ identityCheckDueAt: "2026-12-09T11:00:00.000Z", identityDocsPending: true }, now);
   assert.equal(line?.tone, "error");
   assert.equal(
     line?.text,

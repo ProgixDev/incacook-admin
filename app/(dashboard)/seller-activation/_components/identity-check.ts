@@ -12,13 +12,13 @@ export type IdentityTone = "warning" | "error";
  * admin is the one who has to act then. Null when no deadline runs.
  */
 export function identityLine(
-  row: { identityCheckDueAt?: string | null; kycState: string | null },
+  row: { identityCheckDueAt?: string | null; identityDocsPending?: boolean },
   now: Date = new Date(),
 ): { tone: IdentityTone; text: string } | null {
   if (!row.identityCheckDueAt) return null;
   const due = new Date(row.identityCheckDueAt);
   const passed = due.getTime() <= now.getTime();
-  const inReview = row.kycState === "pending_review";
+  const inReview = row.identityDocsPending === true;
   const base = passed
     ? `Identité en retard depuis le ${formatDateParis(due)} : plats masqués`
     : `Identité : à vérifier avant le ${formatDateParis(due)}`;
