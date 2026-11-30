@@ -21,6 +21,8 @@ import {
   SellerCell,
 } from "./activation-view";
 import { TrialActionDialog, type TrialActionTarget } from "./trial-action-dialog";
+import { IdentityExtendDialog, type IdentityExtendTarget } from "./identity-extend-dialog";
+import { identityLine } from "./identity-check";
 import {
   ACTION_LABEL,
   actionErrorMessage,
@@ -87,6 +89,7 @@ function ActivationPanel({ initialView }: { initialView: View }) {
   const [includeTest, setIncludeTest] = useState(false);
   const [page, setPage] = useState(1); // 1-based
   const [target, setTarget] = useState<TrialActionTarget | null>(null);
+  const [identityTarget, setIdentityTarget] = useState<IdentityExtendTarget | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
   // Sellers the server said already have access (the trial lists do not carry that fact).
@@ -259,12 +262,22 @@ function ActivationPanel({ initialView }: { initialView: View }) {
       key: "onboarding",
       header: "Inscription",
       // The signup date sits under the state: one column less, so Actions fits at 1280 px.
-      cell: (r) => (
-        <div className="flex flex-col items-start gap-0.5">
-          <OnboardingCell row={r} />
-          <span className="text-[11px] text-on-surface-variant">inscrit le {formatDateParis(r.signedUpAt)}</span>
-        </div>
-      ),
+      cell: (r) => {
+        const identity = identityLine(r);
+        return (
+          <div className="flex flex-col items-start gap-0.5">
+            <OnboardingCell row={r} />
+            <span className="text-[11px] text-on-surface-variant">inscrit le {formatDateParis(r.signedUpAt)}</span>
+            {identity && (
+              <span
+                className={`text-[11px] font-medium ${identity.tone === "error" ? "text-error" : "text-on-surface"}`}
+              >
+                {identity.text}
+              </span>
+            )}
+          </div>
+        );
+      },
       width: "150px",
     },
     { key: "access", header: "Accès", cell: (r) => <AccessBadge access={r.access} tier={r.trialTier} />, width: "140px" },
@@ -290,6 +303,25 @@ function ActivationPanel({ initialView }: { initialView: View }) {
       cell: (r) => (
         <div className="flex flex-col gap-1.5">
           {actionButtons(r.sellerId, nameOf(r.displayName, r.email), factsFromActivationRow(r), false)}
+          {r.identityCheckDueAt && (
+            <Button
+              className="w-fit whitespace-nowrap"
+              size="sm"
+              variant="outline"
+              disabled={refreshing}
+              onClick={() => {
+                setNotice(null);
+                setAlertMessage(null);
+                setIdentityTarget({
+                  sellerId: r.sellerId,
+                  sellerName: nameOf(r.displayName, r.email),
+                  dueAt: r.identityCheckDueAt as string,
+                });
+              }}
+            >
+              Prolonger le délai d’identité
+            </Button>
+          )}
           <button
             type="button"
             className="w-fit text-left text-[11.5px] text-on-surface-variant underline-offset-2 hover:underline disabled:opacity-50"
@@ -501,6 +533,21 @@ function ActivationPanel({ initialView }: { initialView: View }) {
       </div>
       )}
 
+      <IdentityExtendDialog
+        target={identityTarget}
+        onClose={() => setIdentityTarget(null)}
+        onDone={(name, dueAt) => {
+          setIdentityTarget(null);
+          setNotice(`Délai d’identité de ${name} prolongé jusqu’au ${formatDateParis(dueAt)}.`);
+          refetchAll();
+        }}
+        onStale={(message) => {
+          // The dialog would resend a deadline that no longer exists: close it and show the fresh row.
+          setIdentityTarget(null);
+          setAlertMessage(message);
+          refetchAll();
+        }}
+      />
       <TrialActionDialog
         target={target}
         onClose={() => setTarget(null)}

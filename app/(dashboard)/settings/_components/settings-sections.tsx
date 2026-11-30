@@ -3,6 +3,7 @@
 import { isFullAdminRole, useAuth } from "@/lib/auth";
 import { DeliveryFeeCard } from "./delivery-fee-card";
 import { DispatchRadiusCard } from "./dispatch-radius-card";
+import { IdentityCheckCard } from "./identity-check-card";
 import { TrialSettingsCard } from "./trial-settings-card";
 
 /**
@@ -28,9 +29,10 @@ export function SettingsSections() {
         <Section
           id="settings-sellers"
           title="Vendeurs"
-          description="L’offre d’essai gratuit proposée aux nouveaux vendeurs."
+          description="L’offre d’essai gratuit proposée aux nouveaux vendeurs et la vérification d’identité des cuisiniers."
         >
           <TrialSettingsCard />
+          <IdentityCheckCard />
         </Section>
       )}
     </div>
