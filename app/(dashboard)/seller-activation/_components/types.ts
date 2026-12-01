@@ -24,6 +24,10 @@ export interface ActivationRow {
   isSuspended: boolean;
   nextStep: string | null;
   kycState: string | null;
+  /** Home cook approved before the identity check: the date their ID and selfie are due (absent on older servers). */
+  identityCheckDueAt?: string | null;
+  /** At least one KYC document waits for an admin review (absent on older servers). */
+  identityDocsPending?: boolean;
   /** Null when the onboarding state could not be read. */
   canList: boolean | null;
   onboardingUnavailable: boolean;
