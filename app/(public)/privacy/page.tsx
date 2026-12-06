@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Politique de confidentialité
           </h1>
-          <p className="text-sm text-on-surface-variant">Dernière mise à jour : 25 novembre 2026</p>
+          <p className="text-sm text-on-surface-variant">Dernière mise à jour : 5 décembre 2026</p>
         </header>
 
         <section className="space-y-3">
@@ -94,13 +94,12 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold">Mesure d&apos;audience (avec votre accord)</h2>
+          <h2 className="text-xl font-semibold">Mesure d&apos;audience</h2>
           <p className="leading-7 text-on-surface-variant">
-            Avec votre accord, l&apos;application mobile mesure la manière dont elle est utilisée
-            afin de l&apos;améliorer : écrans et étapes d&apos;inscription vus, utilisation du
-            tutoriel, de la page d&apos;abonnement, de la demande d&apos;essai gratuit et de
-            l&apos;achat d&apos;abonnement. Ces mesures sont réalisées avec Firebase Analytics
-            (Google).
+            L&apos;application mobile mesure la manière dont elle est utilisée afin de
+            l&apos;améliorer : écrans et étapes d&apos;inscription vus, utilisation du tutoriel, de
+            la page d&apos;abonnement, de la demande d&apos;essai gratuit et de l&apos;achat
+            d&apos;abonnement. Ces mesures sont réalisées avec Firebase Analytics (Google).
           </p>
           <p className="leading-7 text-on-surface-variant">
             Cette mesure est pseudonymisée, pas anonyme : Firebase attribue à votre installation un
@@ -113,10 +112,37 @@ export default function PrivacyPage() {
             sont rattachés. Nous n&apos;utilisons pas l&apos;identifiant publicitaire.
           </p>
           <p className="leading-7 text-on-surface-variant">
-            Rien n&apos;est collecté avant que vous ayez accepté, ni si vous refusez. Vous pouvez
-            changer d&apos;avis à tout moment dans l&apos;application, dans Profil, rubrique
-            « Mesure d&apos;audience » (sans compte, depuis l&apos;onglet Profil en mode invité) : la collecte s&apos;arrête alors et les données de l&apos;installation sont
-            réinitialisées.
+            Cette mesure fait partie du fonctionnement de l&apos;application et ne peut pas être
+            désactivée depuis l&apos;application. Pour vous y opposer ou exercer vos droits,
+            écrivez-nous à{" "}
+            <a className="text-primary underline underline-offset-2" href="mailto:support@incacook.app">
+              support@incacook.app
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold">Rapports d&apos;erreurs et de plantages</h2>
+          <p className="leading-7 text-on-surface-variant">
+            Pour détecter et corriger les bugs, l&apos;application envoie des rapports de plantage
+            et d&apos;erreurs à Firebase Crashlytics (Google). Un rapport contient le type
+            d&apos;erreur, un code d&apos;erreur technique et, le cas échéant, le statut de la
+            réponse du serveur, la version et le numéro de build de l&apos;application, le modèle
+            et la version du système de l&apos;appareil, l&apos;état de l&apos;application au moment
+            de l&apos;incident, le nom technique de l&apos;écran concerné et la pile technique des
+            fonctions appelées. Le texte des messages d&apos;erreur n&apos;est pas transmis : nous
+            ne les envoyons pas afin qu&apos;aucun nom, e-mail, numéro de téléphone, adresse ou
+            jeton ne puisse y figurer.
+          </p>
+          <p className="leading-7 text-on-surface-variant">
+            Chaque rapport est rattaché à un identifiant de compte opaque, sans lien direct avec
+            votre identité. Ces rapports ne peuvent pas être désactivés depuis l&apos;application.
+            Pour vous y opposer ou exercer vos droits, écrivez-nous à{" "}
+            <a className="text-primary underline underline-offset-2" href="mailto:support@incacook.app">
+              support@incacook.app
+            </a>
+            .
           </p>
         </section>
 
@@ -145,7 +171,11 @@ export default function PrivacyPage() {
             </li>
             <li>
               <span className="font-medium text-on-surface">Firebase Analytics</span>{" "}
-              (Google) — mesure d&apos;audience pseudonymisée, uniquement avec votre accord ;
+              (Google) — mesure d&apos;audience pseudonymisée ;
+            </li>
+            <li>
+              <span className="font-medium text-on-surface">Firebase Crashlytics</span>{" "}
+              (Google) — rapports de plantages et d&apos;erreurs ;
             </li>
             <li>
               <span className="font-medium text-on-surface">Supabase</span> — authentification et
