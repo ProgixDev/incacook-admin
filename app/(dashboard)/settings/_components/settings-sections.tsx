@@ -1,6 +1,7 @@
 "use client";
 
 import { isFullAdminRole, useAuth } from "@/lib/auth";
+import { BuyerRadiusCard } from "./buyer-radius-card";
 import { DeliveryFeeCard } from "./delivery-fee-card";
 import { DispatchRadiusCard } from "./dispatch-radius-card";
 import { IdentityCheckCard } from "./identity-check-card";
@@ -24,6 +25,15 @@ export function SettingsSections() {
         <DeliveryFeeCard />
         <DispatchRadiusCard />
       </Section>
+      {isAdmin && (
+        <Section
+          id="settings-buyers"
+          title="Acheteurs"
+          description="Jusqu’où les acheteurs voient les plats autour d’eux."
+        >
+          <BuyerRadiusCard />
+        </Section>
+      )}
       {/* The trial settings are admin only: a moderator gets neither the card nor an empty heading. */}
       {isAdmin && (
         <Section
